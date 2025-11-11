@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Phishing Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Website Authenticity Verification</h1>
+        <p>This demo uses Visual Cryptography and Steganography to verify the authenticity of this website. Click the button below to begin the verification process.</p>
+
+        <button id="verify-btn">Verify Website</button>
+
+        <div class="verification-area">
+            <div class="image-container">
+                <h2>Share 1 (Client)</h2>
+                <img id="share1-img" src="{{ url_for('static', filename='images/share1.png') }}" alt="Share 1">
+            </div>
+
+            <div class="image-container">
+                <h2>Stego Image (from Server)</h2>
+                <img id="stego-img" src="" alt="Stego Image">
+            </div>
+
+            <div class="image-container">
+                <h2>Reconstructed Secret</h2>
+                <canvas id="reconstructed-canvas"></canvas>
+            </div>
+        </div>
+
+        <div id="status-message" class="status"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
